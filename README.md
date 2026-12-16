@@ -1,39 +1,41 @@
 # Multi-Agent AI Framework for Intelligent Legal Case Analysis
 
-A local prototype focused on two components:
+This repository contains the working prototype for **Module C (Intelligent Legal RAG)** and **Module D (Legal Research Agent)**.
 
-- **Module C — Intelligent Legal RAG:** upload PDF/DOCX case materials, chunk and embed the text, store it in ChromaDB, retrieve relevant passages, and answer questions using a local Ollama model.
-- **Module D — Legal Research Agent:** search a curated set of public legal sources, retrieve relevant pages, and synthesize a sourced research brief using Ollama.
+## Project layout
 
-## Requirements
+- `prototype/` — runnable Streamlit application and Python modules.
+- `.gitignore` — excludes local virtual environments, environment secrets and generated ChromaDB data.
 
-- Python 3.10+
-- [Ollama](https://ollama.com/) installed and running
-- A model pulled locally, for example: `ollama pull llama3.1:8b`
+## Run the prototype on Windows
 
-## Run locally
+Open PowerShell in the repository root:
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+```powershell
+cd prototype
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env
+Copy-Item .env.example .env
+ollama pull llama3.1:8b
 streamlit run app.py
 ```
 
-Set `OLLAMA_MODEL` in `.env` to a model available on your machine.
+Ollama must be installed and running locally. Change `OLLAMA_MODEL` in `.env` if you use a different model already pulled in Ollama.
 
-## Prototype workflow
+## Modules
 
-1. Open **Document RAG**, upload one or more PDF/DOCX documents, and index them.
-2. Ask a question about the indexed documents. Answers are grounded in retrieved excerpts.
-3. Open **Legal Research**, enter a research question, and choose the source domains to search.
-4. Review the returned source URLs and synthesized research brief.
+### Module C — Intelligent Legal RAG
+- PDF and DOCX text extraction
+- Text chunking and Sentence Transformer embeddings
+- Persistent ChromaDB storage
+- Semantic retrieval and document-grounded question answering
+
+### Module D — Legal Research Agent
+- Search across selected public legal-source domains
+- Retrieve and extract accessible web pages
+- Generate a source-grounded research brief using the local Ollama model
 
 ## Important limitations
 
-This is an educational prototype, not a legal advice system. Web retrieval is best-effort and depends on public-site availability and robots/access restrictions. The model can make mistakes; verify every legal proposition, citation, statute version, and judgment against the original authoritative source. It does not guarantee exhaustive legal research or verified case-law citations.
+This is an educational prototype, not a legal advice system. Web retrieval is best-effort and depends on public-site availability and access restrictions. Verify every legal proposition, citation, statute version and judgment against the original authoritative source. The system does not guarantee exhaustive research or verified case-law citations.
