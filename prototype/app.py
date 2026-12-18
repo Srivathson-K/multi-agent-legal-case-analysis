@@ -776,6 +776,34 @@ div[data-baseweb="popover"] [role="option"][aria-selected="true"] {
     -webkit-text-fill-color: #101c2c !important;
 }
 
+
+/* Document-removal choices: accessible high-contrast replacement for selectbox */
+div[data-testid="stRadio"] > label { color:#17304b !important; font-weight:600 !important; }
+div[data-testid="stRadio"] [role="radiogroup"] {
+    background:#fffdf8 !important;
+    border:1px solid #d8d0c2 !important;
+    border-radius:10px !important;
+    padding:.65rem .9rem !important;
+    gap:.5rem !important;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label,
+div[data-testid="stRadio"] [role="radiogroup"] label *,
+div[data-testid="stRadio"] [role="radiogroup"] p,
+div[data-testid="stRadio"] [role="radiogroup"] span {
+    color:#17304b !important;
+    -webkit-text-fill-color:#17304b !important;
+    opacity:1 !important;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label {
+    background:#f6f3ec !important;
+    border:1px solid #d8d0c2 !important;
+    border-radius:7px !important;
+    padding:.45rem .7rem !important;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+    background:#e7edf4 !important;
+    border-color:#b38b45 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -830,10 +858,14 @@ with tab_rag:
         if not stored_sources:
             st.caption("No documents are currently indexed.")
         else:
-            selected_source = st.selectbox(
-                "Choose an indexed document to remove",
+            st.markdown("**Choose an indexed document to remove**")
+            # Use visible radio choices instead of the poorly contrasting
+            # BaseWeb select control; this remains readable in light/dark themes.
+            selected_source = st.radio(
+                "Indexed documents",
                 stored_sources,
                 key="delete_rag_source",
+                label_visibility="collapsed",
             )
             st.markdown(
                 '<div class="legal-warning"><strong>Important:</strong> This permanently removes every indexed passage for the selected filename '
