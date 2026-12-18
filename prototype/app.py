@@ -63,28 +63,34 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
 .stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
-/* High-specificity styling for Streamlit's native file-picker button. */
-html body [data-testid="stFileUploader"] button,
-html body [data-testid="stFileUploaderDropzone"] button,
-html body [data-testid="stFileUploader"] [data-testid^="stBaseButton"] {
+/* File uploader: force contrast on Streamlit's native Browse/Upload control. */
+div[data-testid="stFileUploader"] button,
+div[data-testid="stFileUploader"] button[kind],
+div[data-testid="stFileUploader"] button[data-testid],
+div[data-testid="stFileUploaderDropzone"] button,
+div[data-testid="stFileUploaderDropzone"] button[kind],
+div[data-testid="stFileUploaderDropzone"] button[data-testid] {
     background: #17304b !important;
     background-color: #17304b !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     border: 1px solid #17304b !important;
     opacity: 1 !important;
-    box-shadow: none !important;
+    filter: none !important;
 }
-html body [data-testid="stFileUploader"] button *,
-html body [data-testid="stFileUploaderDropzone"] button *,
-html body [data-testid="stFileUploader"] [data-testid^="stBaseButton"] * {
+div[data-testid="stFileUploader"] button span,
+div[data-testid="stFileUploader"] button p,
+div[data-testid="stFileUploader"] button svg,
+div[data-testid="stFileUploaderDropzone"] button span,
+div[data-testid="stFileUploaderDropzone"] button p,
+div[data-testid="stFileUploaderDropzone"] button svg {
     color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
     fill: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
 }
-html body [data-testid="stFileUploader"] button:hover,
-html body [data-testid="stFileUploaderDropzone"] button:hover {
+div[data-testid="stFileUploader"] button:hover,
+div[data-testid="stFileUploaderDropzone"] button:hover {
     background: #244766 !important;
     background-color: #244766 !important;
     border-color: #c6a15b !important;
