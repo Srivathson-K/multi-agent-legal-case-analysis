@@ -110,6 +110,35 @@ with tab_rag:
     with col_metric:
         st.metric("Knowledge base · stored passages", f"{rag.count():,}")
 
+    with st.expander("Manage indexed documents · remove a paper"):
+        stored_sources = rag.list_sources()
+        if not stored_sources:
+            st.caption("No documents are currently indexed.")
+        else:
+            selected_source = st.selectbox(
+                "Choose an indexed document to remove",
+                stored_sources,
+                key="delete_rag_source",
+            )
+            st.warning(
+                "This permanently removes every indexed passage for the selected filename "
+                "from the local ChromaDB collection. It does not delete the original PDF/DOCX "
+                "from your computer."
+            )
+            confirm_delete = st.checkbox(
+                "I understand that this removes the selected document from the RAG knowledge base.",
+                key="confirm_delete_rag_source",
+            )
+            if st.button(
+                "Remove selected document",
+                type="secondary",
+                disabled=not confirm_delete,
+                key="remove_rag_source",
+            ):
+                removed = rag.delete_source(selected_source)
+                st.success(f"Removed {removed:,} indexed passages for {selected_source}.")
+                st.rerun()
+
     st.divider()
     st.markdown('<div class="section-label">Ask the record</div>', unsafe_allow_html=True)
     st.subheader("Question the uploaded documents")
