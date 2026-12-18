@@ -63,29 +63,33 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
 .stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
-/* Keep Streamlit's native Browse/Upload control readable without hover. */
-[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button,
-[data-testid="stFileUploader"] section button,
-[data-testid="stFileUploader"] button {
-    background-color:#17304b !important;
-    color:#ffffff !important;
-    border:1px solid #17304b !important;
-    opacity:1 !important;
-    font-weight:700 !important;
+/* High-specificity styling for Streamlit's native file-picker button. */
+html body [data-testid="stFileUploader"] button,
+html body [data-testid="stFileUploaderDropzone"] button,
+html body [data-testid="stFileUploader"] [data-testid^="stBaseButton"] {
+    background: #17304b !important;
+    background-color: #17304b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #17304b !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
 }
-[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button *,
-[data-testid="stFileUploader"] section button *,
-[data-testid="stFileUploader"] button * {
-    color:#ffffff !important;
-    fill:#ffffff !important;
-    opacity:1 !important;
+html body [data-testid="stFileUploader"] button *,
+html body [data-testid="stFileUploaderDropzone"] button *,
+html body [data-testid="stFileUploader"] [data-testid^="stBaseButton"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    opacity: 1 !important;
 }
-[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button:hover,
-[data-testid="stFileUploader"] section button:hover,
-[data-testid="stFileUploader"] button:hover {
-    background-color:#244766 !important;
-    border-color:#c6a15b !important;
-    color:#ffffff !important;
+html body [data-testid="stFileUploader"] button:hover,
+html body [data-testid="stFileUploaderDropzone"] button:hover {
+    background: #244766 !important;
+    background-color: #244766 !important;
+    border-color: #c6a15b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
 }
 [data-testid="stTextArea"] textarea { background:#fffdf8; border:1px solid #d9d1c3; border-radius:9px; color:var(--ink); }
 [data-testid="stExpander"] { background:#fffdf8; border:1px solid var(--line); border-radius:10px; }
