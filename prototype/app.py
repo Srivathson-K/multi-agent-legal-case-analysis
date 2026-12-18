@@ -63,6 +63,20 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
 .stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
+[data-testid="stFileUploader"] button {
+    background:#17304b !important;
+    color:#ffffff !important;
+    border:1px solid #17304b !important;
+    font-weight:700 !important;
+}
+[data-testid="stFileUploader"] button * {
+    color:#ffffff !important;
+}
+[data-testid="stFileUploader"] button:hover {
+    background:#244766 !important;
+    border-color:#c6a15b !important;
+    color:#ffffff !important;
+}
 [data-testid="stTextArea"] textarea { background:#fffdf8; border:1px solid #d9d1c3; border-radius:9px; color:var(--ink); }
 [data-testid="stExpander"] { background:#fffdf8; border:1px solid var(--line); border-radius:10px; }
 hr { border-color:var(--line); }
