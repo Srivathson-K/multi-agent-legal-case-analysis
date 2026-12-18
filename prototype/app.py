@@ -152,6 +152,163 @@ div[data-testid="stFileUploaderDropzone"] button:hover {
 [data-testid="stExpander"] { background:#fffdf8; border:1px solid var(--line); border-radius:10px; }
 hr { border-color:var(--line); }
 .footer { text-align:center; color:#7b8490; font-size:.78rem; padding:1.5rem 0 .4rem; }
+
+/* Global contrast pass: labels, helper text, inputs, selectors and notices. */
+:root {
+    --ink: #1d2938;
+    --muted: #526174;
+    --line: #d8d0c2;
+}
+.stApp, .stApp p, .stApp label, .stApp li,
+.stApp [data-testid="stMarkdownContainer"] {
+    color: #1d2938;
+}
+.stCaption, [data-testid="stCaption"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {
+    color: #526174 !important;
+    opacity: 1 !important;
+}
+/* Text inputs and text areas */
+.stTextInput input, .stTextArea textarea,
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    background: #fffdf8 !important;
+    color: #1d2938 !important;
+    -webkit-text-fill-color: #1d2938 !important;
+    border: 1px solid #9a907f !important;
+    caret-color: #17304b !important;
+}
+.stTextInput input::placeholder, .stTextArea textarea::placeholder,
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder {
+    color: #687486 !important;
+    -webkit-text-fill-color: #687486 !important;
+    opacity: 1 !important;
+}
+/* Selectbox, multiselect and dropdown menu */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    background: #fffdf8 !important;
+    border-color: #9a907f !important;
+    color: #1d2938 !important;
+}
+[data-testid="stSelectbox"] *,
+[data-testid="stMultiSelect"] * {
+    color: #1d2938;
+}
+[data-baseweb="popover"], [data-baseweb="menu"],
+[role="listbox"], [role="option"] {
+    background: #fffdf8 !important;
+    color: #1d2938 !important;
+}
+[role="option"]:hover, [role="option"][aria-selected="true"] {
+    background: #e8e1d4 !important;
+    color: #101c2c !important;
+}
+/* Multiselect selected chips */
+[data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    background: #17304b !important;
+    color: #ffffff !important;
+}
+[data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+[data-testid="stMultiSelect"] [data-baseweb="tag"] svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+/* Sliders and their value labels */
+[data-testid="stSlider"] [data-testid="stMarkdownContainer"],
+[data-testid="stSlider"] label,
+[data-testid="stSlider"] output {
+    color: #26364a !important;
+}
+[data-testid="stSlider"] [role="slider"] {
+    border-color: #17304b !important;
+}
+/* Expanders and file uploader helper copy */
+[data-testid="stExpander"] {
+    background: #fffdf8 !important;
+    border: 1px solid #b8ad9c !important;
+    border-radius: 10px !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary *,
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] {
+    color: #1d2938 !important;
+}
+[data-testid="stFileUploader"] section {
+    background: #fffdf8 !important;
+    border: 1px dashed #9a907f !important;
+}
+[data-testid="stFileUploader"] section *,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzoneInstructions"] {
+    color: #39485a !important;
+    -webkit-text-fill-color: #39485a !important;
+    opacity: 1 !important;
+}
+/* Streamlit alert variants, including warning/error/information boxes. */
+[data-testid="stAlert"] {
+    border-radius: 10px !important;
+    border-width: 1px !important;
+}
+[data-testid="stAlert"][kind="success"] {
+    background: #e8f5eb !important;
+    border-color: #9bc9a8 !important;
+}
+[data-testid="stAlert"][kind="success"] *,
+[data-testid="stAlert"][kind="success"] p {
+    color: #174b2b !important;
+}
+[data-testid="stAlert"][kind="warning"] {
+    background: #fff4d9 !important;
+    border-color: #d6ad50 !important;
+}
+[data-testid="stAlert"][kind="warning"] *,
+[data-testid="stAlert"][kind="warning"] p {
+    color: #65450b !important;
+}
+[data-testid="stAlert"][kind="error"] {
+    background: #fdebea !important;
+    border-color: #d98b87 !important;
+}
+[data-testid="stAlert"][kind="error"] *,
+[data-testid="stAlert"][kind="error"] p {
+    color: #7b211d !important;
+}
+[data-testid="stAlert"][kind="info"] {
+    background: #eaf2fb !important;
+    border-color: #9bb8d8 !important;
+}
+[data-testid="stAlert"][kind="info"] *,
+[data-testid="stAlert"][kind="info"] p {
+    color: #183d63 !important;
+}
+/* Progress bar and spinner visibility */
+[data-testid="stProgress"] > div > div {
+    background: #dce4eb !important;
+}
+[data-testid="stProgress"] [data-testid="stProgressBar"] {
+    background: #1d6fa5 !important;
+}
+/* Ensure disabled controls remain legible and clearly disabled. */
+.stButton > button:disabled,
+.stButton > button[disabled] {
+    background: #536477 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #536477 !important;
+    opacity: 1 !important;
+}
+.stButton > button:disabled *,
+.stButton > button[disabled] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+/* Footer and dividers */
+.footer { color: #526174 !important; }
+hr { border-color: #c9c0b2 !important; }
 </style>
 """, unsafe_allow_html=True)
 
