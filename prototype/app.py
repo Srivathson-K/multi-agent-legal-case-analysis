@@ -36,8 +36,29 @@ div[data-testid="stMetric"] { background:#fffdf8; border:1px solid var(--line); 
 div[data-testid="stMetricLabel"] { color:var(--muted) !important; }
 div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stTabs [data-baseweb="tab-list"] { gap:.5rem; border-bottom:1px solid var(--line); }
-.stTabs [data-baseweb="tab"] { background:rgba(255,253,248,.8); border:1px solid var(--line); border-bottom:none; border-radius:10px 10px 0 0; padding:.7rem 1.1rem; color:var(--navy); font-weight:700; }
-.stTabs [aria-selected="true"] { background:var(--navy) !important; color:#fffaf0 !important; border-color:var(--navy) !important; }
+.stTabs [data-baseweb="tab"] {
+    background:#e8e1d4 !important;
+    border:1px solid #c9bdab !important;
+    border-bottom:none !important;
+    border-radius:10px 10px 0 0;
+    padding:.7rem 1.1rem;
+    color:#26364a !important;
+    font-weight:700 !important;
+}
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-baseweb="tab"] div,
+.stTabs [data-baseweb="tab"] span { color:#26364a !important; }
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background:#17304b !important;
+    color:#ffffff !important;
+    border-color:#c6a15b !important;
+    box-shadow:inset 0 3px 0 #c6a15b;
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"] p,
+.stTabs [data-baseweb="tab"][aria-selected="true"] div,
+.stTabs [data-baseweb="tab"][aria-selected="true"] span {
+    color:#ffffff !important;
+}
 .stButton>button[kind="primary"] { background:linear-gradient(105deg,#a98242,#c6a15b); color:#101c2c; border:1px solid #a98242; border-radius:9px; font-weight:700; padding:.62rem 1.15rem; }
 .stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
 .stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
