@@ -59,9 +59,41 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stTabs [data-baseweb="tab"][aria-selected="true"] span {
     color:#ffffff !important;
 }
-.stButton>button[kind="primary"] { background:linear-gradient(105deg,#a98242,#c6a15b); color:#101c2c; border:1px solid #a98242; border-radius:9px; font-weight:700; padding:.62rem 1.15rem; }
-.stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
-.stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
+/* All Streamlit action buttons: readable at rest, not only on hover. */
+.stButton > button,
+.stButton > button[kind],
+.stButton > button:disabled,
+.stButton > button[disabled] {
+    background: #17304b !important;
+    background-color: #17304b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #17304b !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+.stButton > button:hover:not(:disabled) {
+    background: #b38b45 !important;
+    background-color: #b38b45 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #b38b45 !important;
+}
+.stButton > button:disabled,
+.stButton > button[disabled] {
+    cursor: not-allowed !important;
+    opacity: .78 !important;
+}
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
 /* File uploader: force contrast on Streamlit's native Browse/Upload control. */
 div[data-testid="stFileUploader"] button,
