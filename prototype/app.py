@@ -63,17 +63,27 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
 .stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
 .stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
+/* Keep Streamlit's native Browse/Upload control readable without hover. */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button,
+[data-testid="stFileUploader"] section button,
 [data-testid="stFileUploader"] button {
-    background:#17304b !important;
+    background-color:#17304b !important;
     color:#ffffff !important;
     border:1px solid #17304b !important;
+    opacity:1 !important;
     font-weight:700 !important;
 }
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button *,
+[data-testid="stFileUploader"] section button *,
 [data-testid="stFileUploader"] button * {
     color:#ffffff !important;
+    fill:#ffffff !important;
+    opacity:1 !important;
 }
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] button:hover,
+[data-testid="stFileUploader"] section button:hover,
 [data-testid="stFileUploader"] button:hover {
-    background:#244766 !important;
+    background-color:#244766 !important;
     border-color:#c6a15b !important;
     color:#ffffff !important;
 }
