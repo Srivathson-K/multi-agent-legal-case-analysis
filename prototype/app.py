@@ -1,4 +1,5 @@
 """Streamlit interface for the Module C + D working prototype."""
+import html
 import streamlit as st
 
 from legal_assistant.rag import LegalRAG
@@ -94,6 +95,24 @@ div[data-testid="stMetricValue"] { color:var(--navy) !important; }
     cursor: not-allowed !important;
     opacity: .78 !important;
 }
+/* High-contrast success notices for indexing and document removal. */
+.success-note {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: .9rem 1.05rem;
+    margin: .55rem 0;
+    border: 1px solid #9bc9a8;
+    border-left: 5px solid #27834b;
+    border-radius: 10px;
+    background: #e8f5eb;
+    color: #174b2b !important;
+    font-weight: 600;
+    line-height: 1.55;
+}
+.success-note strong, .success-note span {
+    color: #174b2b !important;
+}
 [data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
 /* File uploader: force contrast on Streamlit's native Browse/Upload control. */
 div[data-testid="stFileUploader"] button,
@@ -168,11 +187,17 @@ with tab_rag:
                 try:
                     count = rag.ingest(file.name, file.getvalue())
                     total += count
-                    st.success(f"{file.name}: indexed {count:,} text chunks.")
+                    st.markdown(
+                        f'<div class="success-note">{html.escape(file.name)}: indexed {count:,} text chunks.</div>',
+                        unsafe_allow_html=True,
+                    )
                 except Exception as exc:
                     st.error(f"{file.name}: {exc}")
                 progress.progress((i + 1) / len(uploads))
-            st.success(f"Indexing complete. Added {total:,} chunks.")
+            st.markdown(
+                f'<div class="success-note">Indexing complete. Added {total:,} chunks.</div>',
+                unsafe_allow_html=True,
+            )
     with col_metric:
         st.metric("Knowledge base · stored passages", f"{rag.count():,}")
 
@@ -202,7 +227,10 @@ with tab_rag:
                 key="remove_rag_source",
             ):
                 removed = rag.delete_source(selected_source)
-                st.success(f"Removed {removed:,} indexed passages for {selected_source}.")
+                st.markdown(
+                    f'<div class="success-note">Removed {removed:,} indexed passages for {html.escape(selected_source)}.</div>',
+                    unsafe_allow_html=True,
+                )
                 st.rerun()
 
     st.divider()
