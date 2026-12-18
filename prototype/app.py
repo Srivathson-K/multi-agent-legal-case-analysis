@@ -729,6 +729,53 @@ textarea:focus-visible, [role="combobox"]:focus-visible,
   outline-offset: 2px !important;
 }
 
+
+/* Final targeted fix: indexed-document selector (BaseWeb select control).
+   The selected value was inheriting a dark theme surface with dark text. */
+div[data-testid="stSelectbox"] [data-baseweb="select"],
+div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+div[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+div[data-testid="stSelectbox"] [data-baseweb="select"] [class*="control"],
+div[data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
+div[data-testid="stSelectbox"] [data-baseweb="select"] [class*="value"],
+div[data-testid="stSelectbox"] [data-baseweb="select"] [class*="input"] {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    color: #17304b !important;
+    -webkit-text-fill-color: #17304b !important;
+    opacity: 1 !important;
+}
+div[data-testid="stSelectbox"] [data-baseweb="select"] *,
+div[data-testid="stSelectbox"] [data-baseweb="select"] input,
+div[data-testid="stSelectbox"] [data-baseweb="select"] span,
+div[data-testid="stSelectbox"] [data-baseweb="select"] div {
+    color: #17304b !important;
+    -webkit-text-fill-color: #17304b !important;
+    opacity: 1 !important;
+}
+div[data-testid="stSelectbox"] [data-baseweb="select"] svg {
+    color: #17304b !important;
+    fill: #17304b !important;
+    opacity: 1 !important;
+}
+div[data-testid="stSelectbox"] [data-baseweb="select"]:hover,
+div[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within {
+    border-color: #b38b45 !important;
+    box-shadow: 0 0 0 2px rgba(179,139,69,.18) !important;
+}
+div[data-baseweb="popover"] [role="listbox"],
+div[data-baseweb="popover"] [role="option"] {
+    background: #fffdf8 !important;
+    color: #17304b !important;
+    -webkit-text-fill-color: #17304b !important;
+}
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"] {
+    background: #e8e1d4 !important;
+    color: #101c2c !important;
+    -webkit-text-fill-color: #101c2c !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
