@@ -98,6 +98,26 @@ class LegalRAG:
         )
         return len(chunks)
 
+    def list_sources(self) -> list[str]:
+        """Return distinct uploaded filenames currently stored in the collection."""
+        records = self.collection.get(include=["metadatas"])
+        return sorted({
+            metadata.get("source", "Unknown")
+            for metadata in (records.get("metadatas") or [])
+            if metadata
+        })
+
+    def delete_source(self, filename: str) -> int:
+        """Delete all indexed chunks associated with an uploaded filename."""
+        records = self.collection.get(
+            where={"source": filename},
+            include=["metadatas"],
+        )
+        ids = records.get("ids") or []
+        if ids:
+            self.collection.delete(ids=ids)
+        return len(ids)
+
     def retrieve(self, question: str, top_k: int = 5) -> list[dict]:
         if self.collection.count() == 0:
             return []
