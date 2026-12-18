@@ -306,6 +306,102 @@ hr { border-color:var(--line); }
     -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
 }
+
+/* FINAL OVERRIDE — target Streamlit/BaseWeb internal elements, not just wrappers. */
+.stApp h1, .stApp h2, .stApp h3,
+.stApp [data-testid="stMarkdownContainer"] h1,
+.stApp [data-testid="stMarkdownContainer"] h2,
+.stApp [data-testid="stMarkdownContainer"] h3 {
+    color: #101c2c !important;
+    opacity: 1 !important;
+}
+/* Expander header is a summary element in Streamlit; force its resting state. */
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] details > summary,
+[data-testid="stExpander"] details > summary:hover,
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary:hover {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    color: #17304b !important;
+    opacity: 1 !important;
+}
+[data-testid="stExpander"] summary *,
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary svg {
+    color: #17304b !important;
+    fill: #17304b !important;
+    -webkit-text-fill-color: #17304b !important;
+    opacity: 1 !important;
+}
+/* Selectbox: BaseWeb paints nested elements, so style the whole control tree. */
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    border-color: #9a907f !important;
+    color: #1d2938 !important;
+    -webkit-text-fill-color: #1d2938 !important;
+    opacity: 1 !important;
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stSelectbox"] [role="combobox"] * {
+    color: #1d2938 !important;
+    -webkit-text-fill-color: #1d2938 !important;
+    fill: #526174 !important;
+    opacity: 1 !important;
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] input {
+    color: #1d2938 !important;
+    -webkit-text-fill-color: #1d2938 !important;
+    background: transparent !important;
+}
+/* Popover options, including the selected option and menu portal. */
+[data-baseweb="popover"],
+[data-baseweb="popover"] *,
+[data-baseweb="menu"],
+[data-baseweb="menu"] *,
+[role="listbox"],
+[role="listbox"] *,
+[role="option"] {
+    background-color: #fffdf8 !important;
+    color: #1d2938 !important;
+    -webkit-text-fill-color: #1d2938 !important;
+    opacity: 1 !important;
+}
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+    background-color: #e8e1d4 !important;
+    color: #101c2c !important;
+}
+/* Warning panel has an explicit class rather than relying on Streamlit alert internals. */
+.legal-warning {
+    background: #fff4d9 !important;
+    color: #65450b !important;
+    border: 1px solid #d6ad50 !important;
+    border-left: 5px solid #b88728 !important;
+    border-radius: 10px;
+    padding: .9rem 1.05rem;
+    margin: .6rem 0;
+    line-height: 1.6;
+}
+.legal-warning, .legal-warning * {
+    color: #65450b !important;
+    -webkit-text-fill-color: #65450b !important;
+}
+/* Disabled action button: keep legible, use muted navy rather than grey-on-grey. */
+.stButton > button:disabled,
+.stButton > button[disabled] {
+    background: #64778b !important;
+    background-color: #64778b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #64778b !important;
+    opacity: 1 !important;
+}
 /* Footer and dividers */
 .footer { color: #526174 !important; }
 hr { border-color: #c9c0b2 !important; }
@@ -368,10 +464,11 @@ with tab_rag:
                 stored_sources,
                 key="delete_rag_source",
             )
-            st.warning(
-                "This permanently removes every indexed passage for the selected filename "
-                "from the local ChromaDB collection. It does not delete the original PDF/DOCX "
-                "from your computer."
+            st.markdown(
+                '<div class="legal-warning"><strong>Important:</strong> This permanently removes every indexed passage for the selected filename '
+                'from the local ChromaDB collection. It does not delete the original PDF/DOCX '
+                'from your computer.</div>',
+                unsafe_allow_html=True,
             )
             confirm_delete = st.checkbox(
                 "I understand that this removes the selected document from the RAG knowledge base.",
