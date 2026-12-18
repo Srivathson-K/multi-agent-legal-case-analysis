@@ -4,7 +4,7 @@ import streamlit as st
 from legal_assistant.rag import LegalRAG
 from legal_assistant.research import LEGAL_DOMAINS, conduct_research
 
-st.set_page_config(page_title="Legal Case Intelligence", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="LexIntel | Legal Case Intelligence", page_icon="⚖️", layout="wide")
 
 @st.cache_resource
 def get_rag():
@@ -12,91 +12,128 @@ def get_rag():
 
 rag = get_rag()
 
-st.title("⚖️ Multi-Agent AI Framework for Intelligent Legal Case Analysis")
-st.caption("Working prototype — Module C: Legal RAG | Module D: Legal Research Agent")
-st.info(
-    "Educational prototype only. Verify every legal statement, statute version and "
-    "judgment against the original authoritative source. This is not legal advice."
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root { --navy:#101c2c; --navy2:#1b3048; --gold:#c6a15b; --gold2:#e2c98f; --paper:#f6f3ec; --ink:#1d2938; --muted:#687486; --line:#e4ded2; }
+.stApp { background:radial-gradient(circle at 88% 0%,rgba(198,161,91,.10),transparent 26rem),linear-gradient(180deg,#faf8f2,#f1eee6); color:var(--ink); font-family:'DM Sans',sans-serif; }
+[data-testid="stHeader"] { background:rgba(250,248,242,.92); }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#101c2c,#1b3048); border-right:1px solid rgba(198,161,91,.3); }
+[data-testid="stSidebar"] * { color:#f4f0e7 !important; }
+[data-testid="stSidebar"] [data-testid="stMetricValue"] { color:var(--gold2) !important; }
+.block-container { max-width:1440px; padding-top:2rem; padding-bottom:3rem; }
+h1,h2,h3 { color:var(--navy) !important; font-family:'Playfair Display',Georgia,serif !important; }
+p,label,.stMarkdown { color:var(--ink); }
+.hero { position:relative; overflow:hidden; padding:2.25rem 2.5rem; border-radius:20px; background:linear-gradient(118deg,#101c2c,#1b3048 72%,#263b51); border:1px solid rgba(198,161,91,.45); box-shadow:0 18px 42px rgba(16,28,44,.16); margin:.4rem 0 1.25rem; }
+.hero:after { content:"§"; position:absolute; right:4%; top:-52px; font:260px Georgia,serif; color:rgba(226,201,143,.08); pointer-events:none; }
+.hero-kicker { color:var(--gold2); text-transform:uppercase; letter-spacing:.19em; font-size:.72rem; font-weight:700; margin-bottom:.8rem; }
+.hero-title { color:#fffaf0 !important; font:700 clamp(2rem,4vw,3.2rem)/1.12 'Playfair Display',Georgia,serif; margin:0 0 .7rem; }
+.hero-subtitle { color:#d4dce5 !important; font-size:1rem; max-width:760px; }
+.hero-rule { width:76px; height:3px; background:var(--gold); margin:1.25rem 0 0; }
+.section-label { color:#98743a; text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:700; margin:.2rem 0 .35rem; }
+.panel-note { background:#fffdf8; border:1px solid var(--line); border-left:4px solid var(--gold); padding:.9rem 1.1rem; border-radius:9px; color:#4b596b; margin:.5rem 0 1.2rem; }
+div[data-testid="stMetric"] { background:#fffdf8; border:1px solid var(--line); border-radius:13px; padding:.85rem 1rem; box-shadow:0 5px 16px rgba(16,28,44,.04); }
+div[data-testid="stMetricLabel"] { color:var(--muted) !important; }
+div[data-testid="stMetricValue"] { color:var(--navy) !important; }
+.stTabs [data-baseweb="tab-list"] { gap:.5rem; border-bottom:1px solid var(--line); }
+.stTabs [data-baseweb="tab"] { background:rgba(255,253,248,.8); border:1px solid var(--line); border-bottom:none; border-radius:10px 10px 0 0; padding:.7rem 1.1rem; color:var(--navy); font-weight:700; }
+.stTabs [aria-selected="true"] { background:var(--navy) !important; color:#fffaf0 !important; border-color:var(--navy) !important; }
+.stButton>button[kind="primary"] { background:linear-gradient(105deg,#a98242,#c6a15b); color:#101c2c; border:1px solid #a98242; border-radius:9px; font-weight:700; padding:.62rem 1.15rem; }
+.stButton>button[kind="primary"]:hover { background:#d3b675; border-color:#d3b675; color:#101c2c; }
+.stButton>button:not([kind="primary"]) { border-radius:9px; border-color:#c9bdab; color:var(--navy); }
+[data-testid="stFileUploader"] section { background:#fffdf8; border:1px dashed #c8b994; border-radius:12px; }
+[data-testid="stTextArea"] textarea { background:#fffdf8; border:1px solid #d9d1c3; border-radius:9px; color:var(--ink); }
+[data-testid="stExpander"] { background:#fffdf8; border:1px solid var(--line); border-radius:10px; }
+hr { border-color:var(--line); }
+.footer { text-align:center; color:#7b8490; font-size:.78rem; padding:1.5rem 0 .4rem; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="hero">
+  <div class="hero-kicker">Legal technology · AI-assisted analysis</div>
+  <div class="hero-title">Legal Case Intelligence</div>
+  <div class="hero-subtitle">A multi-agent workspace for examining legal documents and researching legal questions through evidence-led AI workflows.</div>
+  <div class="hero-rule"></div>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="panel-note"><strong>Research-use notice:</strong> This educational prototype is not legal advice. '
+    'Verify every proposition, citation, statute version and judgment against the original authoritative source.</div>',
+    unsafe_allow_html=True,
 )
 
-tab_rag, tab_research = st.tabs(["📄 Module C — Document RAG", "🌐 Module D — Legal Research"])
+tab_rag, tab_research = st.tabs(["⚖️  DOCUMENT ANALYSIS  ·  MODULE C", "⌕  LEGAL RESEARCH  ·  MODULE D"])
 
 with tab_rag:
-    st.subheader("Upload and index legal documents")
-    uploads = st.file_uploader(
-        "Choose PDF or DOCX files",
-        type=["pdf", "docx"],
-        accept_multiple_files=True,
-        key="legal_uploads",
-    )
-    if st.button("Index uploaded documents", disabled=not uploads):
-        progress = st.progress(0)
-        total = 0
-        for i, file in enumerate(uploads):
-            try:
-                count = rag.ingest(file.name, file.getvalue())
-                total += count
-                st.success(f"{file.name}: indexed {count} text chunks.")
-            except Exception as exc:
-                st.error(f"{file.name}: {exc}")
-            progress.progress((i + 1) / len(uploads))
-        st.success(f"Indexing finished. Added {total} chunks.")
-    st.metric("Chunks currently stored", rag.count())
+    st.markdown('<div class="section-label">Module C · Document intelligence</div>', unsafe_allow_html=True)
+    st.header("Build a searchable legal knowledge base")
+    st.caption("Upload judgments, statutes or agreements, index their contents, then ask questions grounded in the uploaded material.")
+    uploads = st.file_uploader("Select legal documents (PDF or DOCX)", type=["pdf", "docx"], accept_multiple_files=True, key="legal_uploads")
+
+    col_action, col_metric = st.columns([1, 2])
+    with col_action:
+        if st.button("Index documents", type="primary", disabled=not uploads, use_container_width=True):
+            progress = st.progress(0)
+            total = 0
+            for i, file in enumerate(uploads):
+                try:
+                    count = rag.ingest(file.name, file.getvalue())
+                    total += count
+                    st.success(f"{file.name}: indexed {count:,} text chunks.")
+                except Exception as exc:
+                    st.error(f"{file.name}: {exc}")
+                progress.progress((i + 1) / len(uploads))
+            st.success(f"Indexing complete. Added {total:,} chunks.")
+    with col_metric:
+        st.metric("Knowledge base · stored passages", f"{rag.count():,}")
+
     st.divider()
-    st.subheader("Ask questions about uploaded documents")
-    question = st.text_area(
-        "Enter a question",
-        placeholder="Summarise the parties' obligations and identify the relevant clause...",
-        key="rag_question",
-    )
-    top_k = st.slider("Number of relevant passages", 1, 10, 5)
-    if st.button("Analyse uploaded documents", type="primary"):
+    st.markdown('<div class="section-label">Ask the record</div>', unsafe_allow_html=True)
+    st.subheader("Question the uploaded documents")
+    question = st.text_area("Your legal question", placeholder="Example: What issue did the Court consider, what rule did it establish, and which passages support that conclusion?", key="rag_question", height=115)
+    top_k = st.slider("Evidence passages to retrieve", 1, 10, 5)
+    if st.button("Analyse documents", type="primary"):
         if not question.strip():
             st.warning("Enter a question first.")
         else:
-            with st.spinner("Retrieving passages and asking the local LLM..."):
+            with st.spinner("Searching the legal knowledge base and consulting the local language model..."):
                 try:
                     answer, matches = rag.answer(question.strip(), top_k=top_k)
-                    st.markdown("### Answer")
+                    st.markdown("### Analysis")
                     st.write(answer)
                     if matches:
-                        with st.expander("View retrieved evidence"):
+                        with st.expander(f"Review retrieved evidence · {len(matches)} passages"):
                             for item in matches:
-                                st.markdown(
-                                    f"**{item['source']} — chunk {item['chunk']}** "
-                                    f"(distance: {item['distance']:.3f})"
-                                )
+                                st.markdown(f"**{item['source']} — passage {item['chunk']}** (distance: {item['distance']:.3f})")
                                 st.write(item["text"])
                 except Exception as exc:
                     st.error(str(exc))
 
 with tab_research:
-    st.subheader("Research a legal question using public sources")
-    research_query = st.text_area(
-        "Legal research question",
-        placeholder="What principles have Indian courts discussed for determining ...?",
-        key="research_question",
-    )
+    st.markdown('<div class="section-label">Module D · External legal research</div>', unsafe_allow_html=True)
+    st.header("Research across public legal sources")
+    st.caption("Discover relevant pages, extract accessible legal material and synthesize a research brief with source links.")
+    research_query = st.text_area("Research question", placeholder="Example: How have Indian courts interpreted the scope of Article 21? Identify relevant judgments and principles.", key="research_question", height=115)
     selected_domains = st.multiselect(
-        "Search only these source domains",
+        "Limit research to these source domains",
         LEGAL_DOMAINS,
         default=["indiankanoon.org", "sci.gov.in", "indiacode.nic.in", "legislative.gov.in"],
     )
     max_results = st.slider("Maximum pages to retrieve", 2, 10, 6)
-    if st.button("Run legal research", type="primary"):
+    if st.button("Conduct legal research", type="primary"):
         if not research_query.strip():
             st.warning("Enter a research question first.")
         elif not selected_domains:
             st.warning("Select at least one source domain.")
         else:
-            with st.spinner("Discovering sources, retrieving pages and synthesizing findings..."):
+            with st.spinner("Discovering sources, extracting page content and preparing the research brief..."):
                 try:
-                    result = conduct_research(
-                        research_query.strip(), selected_domains, max_results=max_results
-                    )
+                    result = conduct_research(research_query.strip(), selected_domains, max_results=max_results)
                     st.markdown("### Research brief")
                     st.write(result["answer"])
-                    st.markdown("### Retrieved sources")
+                    st.markdown("### Sources reviewed")
                     for i, source in enumerate(result["sources"], 1):
                         st.markdown(f"**[{i}] [{source['title']}]({source['url']})**")
                         if source.get("snippet"):
@@ -104,12 +141,25 @@ with tab_research:
                         if source.get("error"):
                             st.warning(f"Could not retrieve page: {source['error']}")
                         elif source.get("text"):
-                            with st.expander("View extracted page text"):
+                            with st.expander("Review extracted page text"):
                                 st.write(source["text"][:5000])
                 except Exception as exc:
                     st.error(str(exc))
 
-st.sidebar.header("Prototype status")
-st.sidebar.write("Module C: PDF/DOCX ingestion, embeddings, ChromaDB retrieval.")
-st.sidebar.write("Module D: curated-domain search, page extraction, LLM synthesis.")
-st.sidebar.caption("First run downloads the embedding model. Ollama must be running locally.")
+with st.sidebar:
+    st.markdown("## ⚖️ LexIntel")
+    st.caption("LEGAL CASE INTELLIGENCE")
+    st.divider()
+    st.markdown("### Workspace status")
+    st.markdown("**Module C · Document RAG**")
+    st.caption("PDF/DOCX ingestion · embeddings · ChromaDB retrieval")
+    st.markdown("**Module D · Legal Research**")
+    st.caption("Curated sources · page extraction · LLM synthesis")
+    st.divider()
+    st.markdown("### Local AI engine")
+    st.markdown("llama3.1:8b · Ollama")
+    st.caption("The local Ollama service must be running.")
+    st.divider()
+    st.caption("Prototype build · Educational and research use")
+
+st.markdown('<div class="footer">LEXINTEL · Evidence-led legal research · Always verify against authoritative sources</div>', unsafe_allow_html=True)
