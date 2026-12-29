@@ -153,10 +153,27 @@ class LegalRAG:
             f"[Source: {m['source']}, chunk {m['chunk']}]\n{m['text']}"
             for m in matches
         )
-        prompt = f"""Answer the user's question using only the supplied document excerpts.
-If the excerpts do not contain the answer, say that the uploaded documents do not
-provide enough information. Do not invent statutes, case names, quotations, or facts.
-Cite supporting excerpts using [Source: filename, chunk number].
+        prompt = f"""You are analysing a legal case file. Answer the user's question using ONLY the supplied document excerpts.
+
+CORE EVIDENCE RULES:
+- Treat statements in pleadings, affidavits, emails, or exhibit descriptions as allegations or recorded contents, not judicial findings.
+- Distinguish party allegations, what a document is described as showing, and what is independently verified. Never imply a copy or unverified item has been authenticated.
+- Do not invent facts, missing documents, legal rules, calculations, or conclusions. If excerpts are insufficient, say what is missing.
+- Cite each material factual point with [Source: filename, chunk number].
+- If excerpts conflict or are incomplete, flag the limitation rather than silently resolving it.
+
+NUMERICAL / MONEY RULES:
+- Keep separate: amounts allegedly paid, amounts sought as refund, interest, damages, costs, contract price, and amounts claimed by the opposing party.
+- Never add interest, damages, or costs to a payment amount unless the question explicitly asks for total monetary relief and the document provides enough information to calculate it.
+- For arithmetic, show the source amounts and calculation. Do not infer a payment merely from a requested refund.
+- If asked for total payment made or paid, report only amounts expressly stated as paid and add them once. Report separately claimed interest or damages separately.
+
+EVIDENCE-GAP RULES:
+- Identify only gaps supported by the excerpts. Distinguish an item not supplied from an item supplied only as a copy, and from an item whose authenticity is expressly unverified.
+- Do not call an exhibit unclear or missing if the excerpts give its description and status. State the precise recorded limitation.
+- Absence from retrieved excerpts is not proof that a document does not exist.
+
+Answer concisely and structurally. Where useful, use headings such as Direct document content, Calculation, and Limitations. If a number is requested, state its category and currency clearly.
 
 DOCUMENT EXCERPTS:
 {context}
@@ -164,7 +181,7 @@ DOCUMENT EXCERPTS:
 QUESTION:
 {question}
 
-Give a clear, structured answer and distinguish direct document content from inference."""
+Return a source-grounded answer and do not treat disputed allegations as established facts."""
         answer = generate(
             prompt,
             system="You are a careful legal-document analysis assistant. You are not a lawyer.",
