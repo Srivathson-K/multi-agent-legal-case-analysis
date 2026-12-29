@@ -21,7 +21,7 @@ ollama pull qwen3.5:2b
 streamlit run app.py
 ```
 
-Ollama must be installed and running locally. The example environment is configured for `qwen3.5:2b` with a 4096-token context. Change `OLLAMA_MODEL` and `OLLAMA_NUM_CTX` in `.env` if you use a different model or context size.
+Ollama must be installed and running locally. The example environment is configured for `qwen3.5:2b`, a 4096-token context, low-temperature generation and a fixed seed for more controlled evaluation. Adjust `OLLAMA_NUM_CTX`, `OLLAMA_TEMPERATURE`, `OLLAMA_SEED` and `OLLAMA_KEEP_ALIVE` in `.env` to suit your hardware and experiment. A larger context consumes more memory.
 
 ## Modules
 
