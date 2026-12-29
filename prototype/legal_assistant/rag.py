@@ -70,6 +70,37 @@ class LegalRAG:
             name=COLLECTION_NAME, metadata={"hnsw:space": "cosine"}
         )
         self._model = None
+        self._migrate_legacy_records()
+
+    def _migrate_legacy_records(self) -> None:
+        """Assign pre-case-workspace records to the default workspace."""
+        offset = 0
+        page_size = 500
+        while True:
+            records = self.collection.get(
+                limit=page_size,
+                offset=offset,
+                include=["metadatas"],
+            )
+            ids = records.get("ids") or []
+            metadatas = records.get("metadatas") or []
+            if not ids:
+                break
+            update_ids, update_metadatas = [], []
+            for record_id, metadata in zip(ids, metadatas):
+                metadata = dict(metadata or {})
+                if not metadata.get("case_id"):
+                    metadata["case_id"] = "default"
+                    metadata.setdefault("document_id", record_id.rsplit("-", 1)[0])
+                    metadata.setdefault("chunk", 0)
+                    metadata.setdefault("content_hash", "legacy")
+                    update_ids.append(record_id)
+                    update_metadatas.append(metadata)
+            if update_ids:
+                self.collection.update(ids=update_ids, metadatas=update_metadatas)
+            offset += len(ids)
+            if len(ids) < page_size:
+                break
 
     @property
     def model(self):
