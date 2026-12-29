@@ -1,0 +1,4 @@
+# Streamlit configuration for large legal-document uploads.
+# Streamlit reads this file automatically when the app starts from prototype/.
+[server]
+maxUploadSize = 600
