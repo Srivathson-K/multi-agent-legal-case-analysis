@@ -1,0 +1,3 @@
+# Streamlit configuration for large legal-document uploads.
+[server]
+maxUploadSize = 600
