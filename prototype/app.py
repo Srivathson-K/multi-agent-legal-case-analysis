@@ -828,7 +828,7 @@ with tab_rag:
     st.markdown('<div class="section-label">Module C · Document intelligence</div>', unsafe_allow_html=True)
     st.header("Build a searchable legal knowledge base")
     st.caption("Upload judgments, statutes or agreements, index their contents, then ask questions grounded in the uploaded material.")
-    uploads = st.file_uploader("Select legal documents (PDF or DOCX)", type=["pdf", "docx"], accept_multiple_files=True, key="legal_uploads")
+    case_id = st.text_input("Case workspace ID", value="default", help="Documents are isolated by this ID. Use the same ID when uploading and asking questions for one matter.")\n    uploads = st.file_uploader("Select legal documents (PDF or DOCX)", type=["pdf", "docx"], accept_multiple_files=True, key="legal_uploads")
 
     col_action, col_metric = st.columns([1, 2])
     with col_action:
@@ -837,7 +837,7 @@ with tab_rag:
             total = 0
             for i, file in enumerate(uploads):
                 try:
-                    count = rag.ingest(file.name, file.getvalue())
+                    count = rag.ingest(file.name, file.getvalue(), case_id=case_id.strip())
                     total += count
                     st.markdown(
                         f'<div class="success-note">{html.escape(file.name)}: indexed {count:,} text chunks.</div>',
@@ -854,7 +854,7 @@ with tab_rag:
         st.metric("Knowledge base · stored passages", f"{rag.count():,}")
 
     with st.expander("Manage indexed documents · remove a paper"):
-        stored_sources = rag.list_sources()
+        stored_sources = rag.list_sources(case_id=case_id.strip())
         if not stored_sources:
             st.caption("No documents are currently indexed.")
         else:
@@ -883,7 +883,7 @@ with tab_rag:
                 disabled=not confirm_delete,
                 key="remove_rag_source",
             ):
-                removed = rag.delete_source(selected_source)
+                removed = rag.delete_source(selected_source, case_id=case_id.strip())
                 st.markdown(
                     f'<div class="success-note">Removed {removed:,} indexed passages for {html.escape(selected_source)}.</div>',
                     unsafe_allow_html=True,
@@ -901,7 +901,7 @@ with tab_rag:
         else:
             with st.spinner("Searching the legal knowledge base and consulting the local language model..."):
                 try:
-                    answer, matches = rag.answer(question.strip(), top_k=top_k)
+                    answer, matches = rag.answer(question.strip(), top_k=top_k, case_id=case_id.strip())
                     st.markdown("### Analysis")
                     st.write(answer)
                     if matches:
@@ -963,7 +963,7 @@ with st.sidebar:
     st.divider()
     st.markdown("### Workspace status")
     st.markdown("**Module C · Document RAG**")
-    st.caption("PDF/DOCX ingestion · embeddings · ChromaDB retrieval")
+    st.caption("Case-scoped PDF/DOCX ingestion · embeddings · ChromaDB retrieval")
     st.markdown("**Module D · Legal Research**")
     st.caption("Curated sources · page extraction · LLM synthesis")
     st.divider()
