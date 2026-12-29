@@ -22,7 +22,7 @@ st.markdown("""
 [data-testid="stSidebar"] { background:linear-gradient(180deg,#101c2c,#1b3048); border-right:1px solid rgba(198,161,91,.3); }
 [data-testid="stSidebar"] * { color:#f4f0e7 !important; }
 [data-testid="stSidebar"] [data-testid="stMetricValue"] { color:var(--gold2) !important; }
-.block-container { max-width:1440px; padding-top:2rem; padding-bottom:3rem; }
+.block-container { max-width:1440px; padding-top:4.5rem; padding-bottom:3rem; }
 h1,h2,h3 { color:var(--navy) !important; font-family:'Playfair Display',Georgia,serif !important; }
 p,label,.stMarkdown { color:var(--ink); }
 .hero { position:relative; overflow:hidden; padding:2.25rem 2.5rem; border-radius:20px; background:linear-gradient(118deg,#101c2c,#1b3048 72%,#263b51); border:1px solid rgba(198,161,91,.45); box-shadow:0 18px 42px rgba(16,28,44,.16); margin:.4rem 0 1.25rem; }
@@ -497,9 +497,7 @@ hr { border-color: #c9c0b2 !important; }
 .stButton > button,
 .stDownloadButton > button,
 [data-testid="stFormSubmitButton"] > button,
-[data-testid="stLinkButton"] > a,
-button[kind],
-button[data-testid] {
+[data-testid="stLinkButton"] > a {
   background: var(--lex-navy) !important;
   background-color: var(--lex-navy) !important;
   color: #ffffff !important;
@@ -513,9 +511,7 @@ button[data-testid] {
 }
 .stButton > button *,
 .stDownloadButton > button *,
-[data-testid="stFormSubmitButton"] > button *,
-button[kind] *,
-button[data-testid] * {
+[data-testid="stFormSubmitButton"] > button * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   fill: #ffffff !important;
@@ -523,8 +519,7 @@ button[data-testid] * {
 }
 .stButton > button:hover:not(:disabled),
 .stDownloadButton > button:hover:not(:disabled),
-[data-testid="stFormSubmitButton"] > button:hover:not(:disabled),
-button[kind]:hover:not(:disabled) {
+[data-testid="stFormSubmitButton"] > button:hover:not(:disabled) {
   background: var(--lex-gold) !important;
   background-color: var(--lex-gold) !important;
   border-color: var(--lex-gold) !important;
@@ -804,6 +799,55 @@ div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
     background:#e7edf4 !important;
     border-color:#b38b45 !important;
 }
+
+/* =========================================================
+   UI FIX LAYER — selectors for current Streamlit DOM
+   (older BaseWeb selectors above are kept for older versions)
+   ========================================================= */
+[data-testid="stTabs"] [role="tablist"] {
+  gap: .5rem; background: transparent !important;
+  border-bottom: 1px solid #a99f90 !important;
+}
+[data-testid="stTab"], button[role="tab"], div[role="tab"] {
+  background: #e8e1d4 !important; border: 1px solid #b8ad9c !important;
+  border-bottom: none !important; border-radius: 10px 10px 0 0 !important;
+  padding: .7rem 1.1rem !important; opacity: 1 !important;
+}
+[data-testid="stTab"] *, button[role="tab"] *, div[role="tab"] * {
+  color: #142a40 !important; -webkit-text-fill-color: #142a40 !important;
+  font-weight: 700 !important; opacity: 1 !important;
+}
+[data-testid="stTab"][aria-selected="true"], button[role="tab"][aria-selected="true"], div[role="tab"][aria-selected="true"] {
+  background: #142a40 !important; border-color: #b38b45 !important;
+  box-shadow: inset 0 3px 0 #b38b45;
+}
+[data-testid="stTab"][aria-selected="true"] *, button[role="tab"][aria-selected="true"] *, div[role="tab"][aria-selected="true"] * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stTabs"] [data-testid="stTabHighlight"], [data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: transparent !important; }
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] [data-testid="stCaptionContainer"] * {
+  color: #526174 !important; -webkit-text-fill-color: #526174 !important; opacity: 1 !important;
+}
+[data-testid="stExpander"] .stButton > button,
+[data-testid="stExpander"] .stButton > button *,
+[data-testid="stExpander"] .stButton > button p {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; fill: #ffffff !important;
+}
+[data-testid="stFileUploader"] { background: transparent !important; }
+[data-testid="stMultiSelect"] [data-tag] {
+  background: #17304b !important; border-radius: 6px !important;
+}
+[data-testid="stMultiSelect"] [data-tag],
+[data-testid="stMultiSelect"] [data-tag] * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; fill: #ffffff !important;
+}
+@media (max-width: 640px) {
+  .hero { padding: 1.5rem 1.25rem; border-radius: 16px; }
+  .hero:after { font-size: 180px; top: -30px; }
+  [data-testid="stTab"], button[role="tab"], div[role="tab"] { padding: .55rem .7rem !important; }
+  [data-testid="stTab"] *, button[role="tab"] *, div[role="tab"] * { font-size: .7rem !important; letter-spacing: 0 !important; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -905,7 +949,7 @@ with tab_rag:
                     st.markdown("### Analysis")
                     st.write(answer)
                     if matches:
-                        with st.expander(f"Review retrieved evidence · {len(matches)} passages"):
+                        with st.expander(f"Review retrieved evidence · {len(matches)} passage{'' if len(matches) == 1 else 's'}"):
                             for item in matches:
                                 st.markdown(f"**{item['source']} — passage {item['chunk']}** (distance: {item['distance']:.3f})")
                                 st.write(item["text"])
