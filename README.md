@@ -17,11 +17,11 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-ollama pull llama3.1:8b
+ollama pull qwen3.5:2b
 streamlit run app.py
 ```
 
-Ollama must be installed and running locally. Change `OLLAMA_MODEL` in `.env` if you use a different model already pulled in Ollama.
+Ollama must be installed and running locally. The example environment is configured for `qwen3.5:2b` with a 4096-token context. Change `OLLAMA_MODEL` and `OLLAMA_NUM_CTX` in `.env` if you use a different model or context size.
 
 ## Modules
 
