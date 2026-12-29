@@ -2,3 +2,12 @@
 # Streamlit reads this file automatically when the app starts from prototype/.
 [server]
 maxUploadSize = 600
+
+# Brand theme: replaces Streamlit's default red accent (sliders, checkboxes,
+# radio dots, multiselect chips) and keeps the app light regardless of OS theme.
+[theme]
+base = "light"
+primaryColor = "#17304b"
+backgroundColor = "#f6f3ec"
+secondaryBackgroundColor = "#fffdf8"
+textColor = "#1d2938"
