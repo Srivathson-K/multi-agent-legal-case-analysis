@@ -934,15 +934,25 @@ with tab_research:
                     result = conduct_research(research_query.strip(), selected_domains, max_results=max_results)
                     st.markdown("### Research brief")
                     st.write(result["answer"])
+                    reviewed_count = sum(1 for item in result["sources"] if item.get("text"))
+                    failed_count = len(result["sources"]) - reviewed_count
                     st.markdown("### Sources reviewed")
+                    st.caption(
+                        f"{reviewed_count} source(s) successfully extracted and available "
+                        f"to the research model · {failed_count} source(s) discovered but not extracted."
+                    )
                     for i, source in enumerate(result["sources"], 1):
                         st.markdown(f"**[{i}] [{source['title']}]({source['url']})**")
                         if source.get("snippet"):
                             st.caption(source["snippet"])
                         if source.get("error"):
-                            st.warning(f"Could not retrieve page: {source['error']}")
+                            st.warning(
+                                "Discovered, but not used in the research synthesis: "
+                                f"{source['error']}"
+                            )
                         elif source.get("text"):
-                            with st.expander("Review extracted page text"):
+                            st.success("Text extracted and included in the research synthesis.")
+                            with st.expander("Review extracted source text"):
                                 st.write(source["text"][:5000])
                 except Exception as exc:
                     st.error(str(exc))
@@ -958,7 +968,7 @@ with st.sidebar:
     st.caption("Curated sources · page extraction · LLM synthesis")
     st.divider()
     st.markdown("### Local AI engine")
-    st.markdown("llama3.1:8b · Ollama")
+    st.markdown("qwen3.5:2b · Ollama")
     st.caption("The local Ollama service must be running.")
     st.divider()
     st.caption("Prototype build · Educational and research use")
